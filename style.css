@@ -1,0 +1,85 @@
+:root {
+  --canopy: #0E5A44;
+  --crown: #FFC63D;
+  --ink: #1B1F1D;
+  --muted: #5C6662;
+  --paper: #FFFFFF;
+  --line: #E3E7E5;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ECEFED;
+    --muted: #A3ADA9;
+    --paper: #111614;
+    --line: #2A322F;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+header {
+  background: var(--canopy);
+  color: #fff;
+}
+
+header .wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+header a.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+header img { width: 36px; height: 36px; border-radius: 8px; }
+
+header nav { margin-left: auto; display: flex; gap: 20px; }
+header nav a { color: #fff; text-decoration: none; opacity: 0.85; }
+header nav a:hover, header nav a[aria-current="page"] { opacity: 1; text-decoration: underline; text-decoration-color: var(--crown); text-underline-offset: 4px; }
+
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+main.wrap { padding-top: 40px; padding-bottom: 56px; }
+
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 32px 0 8px; }
+p, li { margin: 0 0 12px; }
+ul { padding-left: 22px; }
+
+.lead { font-size: 20px; color: var(--muted); margin-bottom: 28px; }
+.meta { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+
+a { color: var(--canopy); }
+@media (prefers-color-scheme: dark) { a { color: #6FD3AE; } }
+
+.hero { text-align: center; }
+.hero img { width: 112px; height: 112px; border-radius: 25px; margin-bottom: 20px; }
+.hero h1 span { color: var(--canopy); }
+@media (prefers-color-scheme: dark) { .hero h1 span { color: #6FD3AE; } }
+
+.facts { list-style: none; padding: 0; margin: 32px 0 0; text-align: left; }
+.facts li { padding: 14px 0; border-top: 1px solid var(--line); margin: 0; }
+.facts li:last-child { border-bottom: 1px solid var(--line); }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer .wrap { padding-top: 20px; padding-bottom: 32px; display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
