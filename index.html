@@ -1,44 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Toprise: Compare &amp; Decide</title>
   <meta name="description" content="Score options and pick the best on the spot. A weighted decision matrix on your iPhone. Free, no account, works offline.">
+  <link rel="canonical" href="https://toprise.app/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://toprise.app/#website",
+        "url": "https://toprise.app/",
+        "name": "Toprise",
+        "inLanguage": "en-AU"
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://toprise.app/#app",
+        "name": "Toprise",
+        "url": "https://toprise.app/",
+        "description": "Score options and pick the best on the spot. A weighted decision matrix on your iPhone. Free, no account, works offline.",
+        "image": "https://toprise.app/icon.png",
+        "operatingSystem": "iOS",
+        "applicationCategory": "ProductivityApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "AUD"
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" content="#0E5A44">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://toprise.app/">
+  <meta property="og:site_name" content="Toprise">
+  <meta property="og:title" content="Toprise: pick the best option, on the spot">
+  <meta property="og:description" content="Write down what matters once, tick it for each option as you look round, and the best one rises to the top. Free, private, works offline.">
+  <meta property="og:image" content="https://toprise.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Toprise on iPhone, ranking rental flats with Park Road in the lead">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css?v=be337d42">
+  <script src="/demo.js" defer></script>
+  <script src="/device3d.js?v=846f17d4" type="module"></script>
 </head>
-<body>
+<body class="home">
   <header>
-    <div class="wrap">
+    <div class="wrap-wide">
       <a class="brand" href="/"><img src="/icon.png" alt="">Toprise</a>
       <nav>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
       </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch theme" hidden>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
     </div>
   </header>
 
-  <main class="wrap hero">
-    <img src="/icon.png" alt="Toprise app icon">
-    <h1>Pick the best option, <span>on the spot</span></h1>
-    <p class="lead">Write down what matters once, tick it for each option as you look round, and the best one rises to the top.</p>
+  <main>
+    <section class="hero">
+      <div class="wrap-wide hero-grid">
+        <div class="hero-copy">
+          <h1>Pick the best option, <span>on the spot</span></h1>
+          <p class="hero-lead">Write down what matters once, tick it for each option as you look round, and the best one rises to the top.</p>
+          <p class="availability">Coming soon to the App Store for iPhone</p>
+          <!-- When the app is live, replace the line above with the App Store badge, linking to its store page. -->
+        </div>
 
-    <ul class="facts">
-      <li><strong>For real choices.</strong> Flats, houses, cars, venues, schools, laptops, job offers.</li>
-      <li><strong>For professionals.</strong> A weighted decision matrix in your pocket: vendor evaluation, interview scorecards, site visits, property inspections.</li>
-      <li><strong>Private by design.</strong> Everything stays on your phone. No account, no ads, no tracking, works offline.</li>
-      <li><strong>Free.</strong> Unlimited lists, decisions, options, photos and voice notes.</li>
-    </ul>
+        <div class="demo" id="demo">
+          <h2 class="demo-title">Try it</h2>
+          <p class="demo-about">Film night: three films, one list. You're picking for The Dark Knight.</p>
+          <div class="demo-board">
+            <div class="demo-tiles" role="list"></div>
+          </div>
+          <div class="demo-status">
+            <div>
+              <p class="demo-status-title" hidden></p>
+              <p class="demo-status-detail"></p>
+            </div>
+            <button type="button" class="demo-undo" hidden>Undo</button>
+          </div>
+          <p class="demo-list">The list: Film night</p>
+          <div class="demo-rows"></div>
+          <p class="demo-key-title" id="demo-key-title">Keep tapping an item to change the answer</p>
+          <ul class="demo-key" aria-labelledby="demo-key-title">
+            <li data-state="none"><span class="key-mark"></span>Not ticked</li>
+            <li data-state="yes"><span class="key-mark"></span>Yes</li>
+            <li data-state="great"><span class="key-mark"></span>Strong yes</li>
+            <li data-state="no"><span class="key-mark"></span>No</li>
+          </ul>
+          <p class="demo-live" aria-live="polite"></p>
+          <noscript><p class="demo-about">Turn on JavaScript to play the example.</p></noscript>
+        </div>
+      </div>
+    </section>
 
-    <!-- When the app is live, add the App Store badge here, linking to its store page. -->
-    <p class="meta" style="margin-top: 28px;">Coming soon to the App Store for iPhone.</p>
+    <section class="feature">
+      <div class="wrap-wide feature-grid">
+        <figure class="phone"><img src="/img/scoring.webp" data-dark="/img/scoring-dark.webp" width="320" height="696" alt="Toprise scoring the rental flat Park Road: 23 points, 7 of 7 ticked, leads by 8. Natural light is a Strong yes, Damp is a No."></figure>
+        <div class="feature-copy">
+          <h2>The best one rises as you tick</h2>
+          <p>Score each flat, car or candidate while you're standing in front of it. Tap once for Yes, twice for Strong yes (double points), again for No. The card tells you where it stands: "Leads by 8", or how far behind it is.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="wrap-wide feature-grid flip">
+        <figure class="phone"><img src="/img/voice.webp" data-dark="/img/voice-dark.webp" width="320" height="696" alt="Notes on Natural light at Park Road: a 6-second voice note transcribed as 'Big north-facing windows in the living room, sun all afternoon. Bedroom faces the street, bit noisy.', and a typed note: 'Ask whether the bedroom blinds are blackout.'"></figure>
+        <div class="feature-copy">
+          <h2>Talk while you look round</h2>
+          <p>Your hands are full and the agent is waiting. Hold any item on your list and say what you see: "Big north-facing windows, sun all afternoon. Bedroom faces the street, bit noisy." Toprise turns it into text on your iPhone and keeps the recording too.</p>
+          <ul class="voice-steps">
+            <li><strong>Hold an item</strong>Choose Record a voice note, Type a note, or Take a photo.</li>
+            <li><strong>Speak</strong>The words appear as you talk. Stop and save, or discard.</li>
+            <li><strong>Find it later</strong>Notes stay with the item they're about, and a dot marks them on Compare.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="wrap-wide feature-grid">
+        <figure class="phone"><img src="/img/out.webp" data-dark="/img/out-dark.webp" width="320" height="696" alt="The rental flat Hill View, out of the running: Damp is a Must avoid and was answered Yes, so its score of 18 is struck through."></figure>
+        <div class="feature-copy">
+          <h2>Deal-breakers rule an option out</h2>
+          <p>Mark what you can't do without as <strong>Must have</strong>, and what you won't accept as <strong>Must avoid</strong>. One wrong answer and the option is out of the running, whatever else it scores: "Out: Damp".</p>
+          <p>Drawbacks count against an option, so a noisy street or a long commute costs points instead of being forgotten.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="wrap-wide feature-grid turns-grid flip">
+        <figure class="phone turns" data-landscape="/img/compare-landscape.webp" data-landscape-dark="/img/compare-landscape-dark.webp"><img src="/img/compare.webp" data-dark="/img/compare-dark.webp" width="320" height="696" alt="Compare: four rental flats side by side with 1st, 2nd and 3rd places, a percentage match for each, and a note: Why Park Road leads Station Street by 8 points."></figure>
+        <div class="feature-copy">
+          <h2>See why the leader leads</h2>
+          <p>Compare puts every option side by side, best first, with a match score for each. Underneath, it says in plain words what separates the top two: "Park Road does better on Natural light (Strong yes), Second bedroom (Yes)…"</p>
+          <p>Choose the winner yourself. It can differ from the top score. Then export the decision as a CSV file for Numbers, Excel or Google Sheets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="duo" id="duo">
+      <div class="duo-track">
+        <div class="duo-sticky wrap-wide">
+          <div class="duo-copy">
+            <h2>Two pages on iPhone Duo</h2>
+            <ol class="duo-steps">
+              <li data-step="0"><strong>Folded</strong>A regular iPhone: score each option as you walk round.</li>
+              <li data-step="1"><strong>Half open</strong>Bend it like a book and the two pages draw apart, so nothing sits in the crease.</li>
+              <li data-step="2"><strong>Unfolded</strong>Every option with its place and score on the left page, the items you're answering on the right.</li>
+            </ol>
+            <p class="duo-note">Stand it half open on a table and the standings sit on the upright half, the answers on the flat half.</p>
+          </div>
+          <figure class="duo-stage">
+            <img class="duo-inner" src="/img/duo-scoring.webp" data-dark="/img/duo-scoring-dark.webp" width="1600" height="1126" loading="lazy" alt="Toprise unfolded on iPhone Duo. Left page: Park Road's score card, 23 points and leading by 8, above the standings: Park Road 1st, Station Street 2nd, Elm Court 3rd, Hill View out of the running. Right page: Park Road's answers.">
+            <img class="duo-outer" src="/img/duo-folded.webp" data-dark="/img/duo-folded-dark.webp" width="700" height="1019" loading="lazy" alt="" hidden>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="wrap-wide feature-grid">
+        <figure class="phone"><img src="/img/decisions.webp" data-dark="/img/decisions-dark.webp" width="320" height="696" alt="The Decisions screen with decisions about a dog, a school, a laptop, a rental flat and a car."></figure>
+        <div class="feature-copy">
+          <h2>Keep your list, decide again</h2>
+          <p>Write your list once and use it for every decision of that kind: each car you test-drive, each school you visit, each flat you inspect.</p>
+          <dl class="uses">
+            <dt>For real choices</dt>
+            <dd>Flats, houses, cars, venues, schools, laptops, job offers.</dd>
+            <dt>For work</dt>
+            <dd>A weighted decision matrix in your pocket: vendor evaluation, interview scorecards, site visits, property inspections.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-band">
+      <div class="wrap-wide">
+        <h2>Nothing leaves your phone</h2>
+        <p class="band-lead">Toprise has no account and no servers. Your lists, notes and photos stay on your iPhone, and the app works fully offline.</p>
+        <ul class="promises">
+          <li><strong>No account.</strong> Open it and start. There's nothing to sign up for.</li>
+          <li><strong>No ads, no tracking.</strong> No analytics either, in the app or on this site.</li>
+          <li><strong>Voice stays on the phone.</strong> Speech is turned into text on your iPhone and never sent anywhere.</li>
+          <li><strong>Free.</strong> Unlimited lists, decisions, options, photos and voice notes.</li>
+        </ul>
+        <p class="band-more"><a href="/privacy/">Read the privacy policy</a></p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <img src="/icon.png" width="96" height="96" alt="">
+        <h2>Questions or ideas?</h2>
+        <p>Something not working, or a choice Toprise doesn't handle yet? Email <a href="mailto:support@toprise.app">support@toprise.app</a>. We read every message.</p>
+        <p class="availability">Coming soon to the App Store for iPhone</p>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <span>© 2026 Jonathan de Montalembert</span>
+    <div class="wrap-wide">
+      <span>Made with ❤️ in Melbourne</span>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy policy</a>
     </div>

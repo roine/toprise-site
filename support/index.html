@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,9 @@
   <meta name="description" content="Help with Toprise, and how to get in touch.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" content="#0E5A44">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css?v=be337d42">
 </head>
 <body>
   <header>
@@ -17,6 +19,10 @@
         <a href="/support/" aria-current="page">Support</a>
         <a href="/privacy/">Privacy</a>
       </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch theme" hidden>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
     </div>
   </header>
 
@@ -28,7 +34,7 @@
     <p>Only on your iPhone. Toprise has no account and no servers, so we can't see, recover or restore your lists.</p>
 
     <h2>How do I keep a copy?</h2>
-    <p>Open Compare on a decision and use Share to export a spreadsheet, or keep your iPhone backed up to iCloud or a computer.</p>
+    <p>Open Compare on a decision and use Share to export it as a CSV file, which opens in Numbers, Excel or Google Sheets. To export all your lists and decisions at once, use Settings, Export everything. You can also keep your iPhone backed up to iCloud or a computer.</p>
 
     <h2>Voice notes have no text</h2>
     <p>Your phone can only turn speech into text on the device for some languages. Check Settings in Toprise for the voice language; the recording is kept either way.</p>
@@ -42,7 +48,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Jonathan de Montalembert</span>
+      <span>Made with ❤️ in Melbourne</span>
       <a href="/privacy/">Privacy policy</a>
       <a href="/">Home</a>
     </div>

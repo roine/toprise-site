@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,9 @@
   <meta name="description" content="Toprise collects nothing. Everything stays on your phone.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" content="#0E5A44">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css?v=be337d42">
 </head>
 <body>
   <header>
@@ -17,15 +19,19 @@
         <a href="/support/">Support</a>
         <a href="/privacy/" aria-current="page">Privacy</a>
       </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch theme" hidden>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
     </div>
   </header>
 
   <main class="wrap">
     <h1>Privacy policy</h1>
-    <p class="meta">Last updated 28 November 2026</p>
+    <p class="meta">Last updated 29 November 2026</p>
 
     <h2>The short version</h2>
-    <p>Toprise does not collect, send or sell any information about you. There is no account, no sign-in, no analytics, no advertising and no tracking. The app works fully offline and makes no network connections.</p>
+    <p>Toprise does not collect, send or sell any information about you. There is no account, no sign-in, no analytics, no advertising and no tracking. The app works fully offline and makes no network connections. The only time it opens anything online is when you tap Privacy policy or Help in its Settings, which opens this website in your browser.</p>
 
     <h2>What the app stores, and where</h2>
     <p>Your lists, decisions, options, answers, typed notes, voice notes, their transcripts and photos are saved only in Toprise's own storage on your device. We never receive a copy.</p>
@@ -40,7 +46,7 @@
     <p>Toprise asks for the microphone, speech recognition, camera and photo library only when you use those features. Each is optional; the rest of the app works without them, and you can change them at any time in your iPhone's Settings.</p>
 
     <h2>Sharing</h2>
-    <p>Information leaves Toprise only when you choose to send it, for example by exporting a spreadsheet through the share sheet. Where it goes then is up to you and the app you share it with.</p>
+    <p>Information leaves Toprise only when you choose to send it, for example by exporting a CSV file through the share sheet. Where it goes then is up to you and the app you share it with.</p>
 
     <h2>Backups</h2>
     <p>If you back up your iPhone to iCloud or a computer, iOS may include Toprise's data in that backup. Those backups are handled by Apple under your Apple account and Apple's privacy policy, not by us.</p>
@@ -52,7 +58,7 @@
     <p>Toprise is suitable for all ages and collects no information from anyone, including children.</p>
 
     <h2>This website</h2>
-    <p>This site has no cookies, analytics or tracking. Like any website, the company that hosts it may keep standard server logs, such as IP addresses, for security.</p>
+    <p>This site has no cookies, analytics or tracking. If you pick light or dark, that choice is saved in your own browser and never sent to us. Like any website, the company that hosts it may keep standard server logs, such as IP addresses, for security.</p>
 
     <h2>Changes</h2>
     <p>If a future version changes any of this, for example by adding an optional account, we will update this page and say so in the app before anything changes.</p>
@@ -63,7 +69,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Jonathan de Montalembert</span>
+      <span>Made with ❤️ in Melbourne</span>
       <a href="/support/">Support</a>
       <a href="/">Home</a>
     </div>
