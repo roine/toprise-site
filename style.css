@@ -611,8 +611,8 @@ footer a {
 .note {
   margin: 2rem 0;
   padding: 1rem 1.1rem;
-  border-left: 3px solid var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
-  border-radius: 0 0.5rem 0.5rem 0;
+  border-radius: 0.75rem;
 }
 .guide .availability { margin-top: 0.75rem; }
