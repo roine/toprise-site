@@ -38,7 +38,7 @@ A web search for "Toprise decision matrix iPhone app toprise.app" returned nothi
 4. **P2: `Try it` is the weakest heading.** "Try it: score a film night" or similar would tell a reader and a crawler what the demo is. The no-JS fallback text ("Turn on JavaScript to play the example.") is what crawlers that don't run JS see, so a one-line description of the demo next to it would help.
 5. **P3: JSON-LD `image` is the 256 px icon.** That works, but a 512 px or larger square icon gives search and AI engines a sharper image. Optional.
 
-Still open from 29 Nov: the home **title** (no searchable term), **Search Console**, **OG tags on support and privacy**, and the **support description**.
+Still open from 29 Nov: **Search Console**, **OG tags on support and privacy**, and the **support description**.
 
 ## Findings (29 Nov 2026, before the rebuild went live)
 
@@ -133,7 +133,7 @@ Where to use them, given the house style of plain, short, true copy:
 
 - [x] **Merged (`9ff017b`) and live: this branch**: robots, sitemap and the two canonicals.
 - [x] **Live: home page head additions** (the impeccable session or Jon): the canonical and the JSON-LD from the block below.
-- [ ] **Home title.** Suggestion: `Toprise: Decision Matrix App for iPhone` (39 chars). The brand title "Toprise: Compare & Decide" is recorded as a brand commitment, so this is Jon's call. A middle option keeps both: `Toprise: Compare & Decide · Decision Matrix for iPhone` (54 chars, still under the ~60 that Google shows).
+- [x] **Done 30 Nov (Jon chose the middle option): Home title.** Suggestion: `Toprise: Decision Matrix App for iPhone` (39 chars). The brand title "Toprise: Compare & Decide" is recorded as a brand commitment, so this is Jon's call. A middle option keeps both: `Toprise: Compare & Decide · Decision Matrix for iPhone` (54 chars, still under the ~60 that Google shows).
 - [ ] **Google Search Console**: verify the domain with a DNS TXT record (no tag in the HTML, no tracking, so the privacy page stays true), submit `https://toprise.app/sitemap.xml`, then check coverage a week later. Bing Webmaster Tools can import from Search Console.
 
 **At launch** (when the App Store URL is public)

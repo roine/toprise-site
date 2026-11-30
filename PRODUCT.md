@@ -58,7 +58,7 @@ What the developer wants the site to lead with:
 
 ## Brand Commitments
 
-- Name: **Toprise**. Tagline in use: "Pick the best option, on the spot". The page title is "Toprise: Compare & Decide".
+- Name: **Toprise**. Tagline in use: "Pick the best option, on the spot". The home page title is "Toprise: Compare & Decide · Decision Matrix for iPhone" (changed 30 Nov 2026 so it holds a searchable term; Jon approved).
 - Footer sign-off: "Made with ❤️ in Melbourne". Who makes the app, and how it is funded, is not recorded: don't publish personal details or "independent developer" claims without Jon's OK.
   It replaced the owner's name on purpose, so don't put a personal name back on the site.
 - Assets: `icon.png` (app icon), `favicon.png`, `apple-touch-icon.png`.
