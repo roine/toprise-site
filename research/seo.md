@@ -8,9 +8,39 @@ Audit, 29 Nov 2026. It covers the committed site (`index.html`, `support/`, `pri
 - `sitemap.xml`: lists `/`, `/support/` and `/privacy/` with their canonical trailing-slash URLs. There's no `lastmod`, because the dates would only be guesses; add real dates later if a page starts changing often. The 404 page is left out.
 - `<link rel="canonical">` on `support/index.html` and `privacy/index.html`. Each goes directly after the description line, so it doesn't collide with the theme-color, `lang`, copy and footer edits on the impeccable branch.
 
-Not live yet: the home-page canonical, the JSON-LD and the head additions. They belong in `index.html`, which another session is rebuilding, so they're written out below for it to merge.
+All of this, plus the home-page canonical and JSON-LD, was merged to `main` in `9ff017b` and is live (see the live check below).
 
-## Findings
+## Live check of production, 30 Nov 2026
+
+I checked https://toprise.app after `9ff017b` (the home-page rebuild merged with the SEO branch) went live, using `curl` and the built-in browser.
+
+**Working now**
+
+- **Hosts and redirects:** `http://`, `www.` (http and https) and `roine.github.io/toprise-site/` all 301 to `https://toprise.app/`, and `/support` 301s to `/support/`. **The www 404 from 29 Nov is fixed.**
+- **Crawl files:** `robots.txt` and `sitemap.xml` are served (200, `text/plain` and `application/xml`).
+- **Canonicals:** all three pages have them. `/index.html` also returns 200, but its canonical points to `/`, so that's fine.
+- **404 page:** an unknown URL returns a real **404 status** with the branded page and `noindex`.
+- **Home `<head>`:** the JSON-LD (`WebSite` + `MobileApplication`) is live, along with the full Open Graph set and `twitter:card`. `og.png` is served at 1200×630 (126 KB).
+- **Headings:** one `h1` ("Pick the best option, on the spot") and ten `h2`s, one per feature. The professional line ("weighted decision matrix … vendor evaluation, interview scorecards, site visits, property inspections") survived the rebuild, under "For work".
+- **Images:** every screenshot has descriptive `alt` text, plus `width` and `height` (no layout shift: CLS measured 0.000). The Duo images below the fold are `loading="lazy"`.
+- **No third-party hosts:** every request goes to toprise.app, which matches the privacy page.
+- **Page weight:** the HTML is 4 KB over the wire.
+
+**Not indexed yet**
+
+A web search for "Toprise decision matrix iPhone app toprise.app" returned nothing from the site. That's expected for a domain that went live days ago with no Search Console submission. The same search shows that the exact phrase "decision matrix" is already contested on the App Store: Decision Matrix (Binariver), Decision, Good Decision and Decisionwise all appear for it. That's a reason to lean the copy and any future pages towards the moment-of-use phrases where those apps are weak ("rental inspection checklist", "open for inspection", "vendor scorecard", "score on the spot"), while keeping "decision matrix" in the title for relevance.
+
+**New issues found live**
+
+1. **P2: dark-mode visitors probably load the light screenshots first.** `theme.js` swaps each `src` to its `-dark.webp` file on `DOMContentLoaded`, by which point the browser has already started fetching the light files. I inferred this from the code; I didn't observe it, because the test browser was in light mode. Fix: put each screenshot in a `<picture>` with `<source media="(prefers-color-scheme: dark)" srcset="…-dark.webp">`, and have the toggle change the `<source>` only when the visitor overrides the device setting. That avoids about 150 KB of wasted downloads and the light→dark flash. (Each light screenshot did appear twice in the resource list, but that's the 3D script's `TextureLoader` re-requesting the same URL, and it came from the cache: 0 bytes transferred.)
+2. **P2: `device3d.js` is heavy.** It's 594 KB unminified and 149 KB compressed, and it draws on 6 canvases. It's a deferred module and the LCP element is the `h1` text, so it doesn't block the first paint. But it costs main-thread time on mid-range phones, which shows up in INP and in PageSpeed's mobile score. Fix: load it with a dynamic `import()` when the first phone scrolls into view (IntersectionObserver), and keep the static screenshots as the no-JS and slow-device fallback.
+3. **P2: measure real speed.** My browser timings aren't reliable, because the pane was in the background (FCP read 9.9 s against a 352 ms load event, which is a background-tab artefact). Run https://pagespeed.web.dev/ on the home page in mobile mode and record LCP, INP and CLS here.
+4. **P2: `Try it` is the weakest heading.** "Try it: score a film night" or similar would tell a reader and a crawler what the demo is. The no-JS fallback text ("Turn on JavaScript to play the example.") is what crawlers that don't run JS see, so a one-line description of the demo next to it would help.
+5. **P3: JSON-LD `image` is the 256 px icon.** That works, but a 512 px or larger square icon gives search and AI engines a sharper image. Optional.
+
+Still open from 29 Nov: the home **title** (no searchable term), **Search Console**, **OG tags on support and privacy**, and the **support description**.
+
+## Findings (29 Nov 2026, before the rebuild went live)
 
 ### URLs and hosting (checked live, 29 Nov 2026)
 
@@ -97,12 +127,12 @@ Where to use them, given the house style of plain, short, true copy:
 
 **P0: blocking**
 
-- [ ] **Fix `www.toprise.app`** (owner: Jon or the App Store session). It returns GitHub's 404. Options: (a) in Settings → Pages, GitHub redirects www to the apex automatically when the apex is the custom domain and the `www` CNAME record points to `<user>.github.io`, so check that DNS and re-save the custom domain to make Pages re-check it; or (b) delete the `www` DNS record so it doesn't resolve at all. (a) is better.
+- [x] **Fixed by 30 Nov: `www.toprise.app`** (owner: Jon or the App Store session). It returns GitHub's 404. Options: (a) in Settings → Pages, GitHub redirects www to the apex automatically when the apex is the custom domain and the `www` CNAME record points to `<user>.github.io`, so check that DNS and re-save the custom domain to make Pages re-check it; or (b) delete the `www` DNS record so it doesn't resolve at all. (a) is better.
 
 **P1: before launch**
 
-- [ ] **Merge this branch**: robots, sitemap and the two canonicals.
-- [ ] **Home page head additions** (the impeccable session or Jon): the canonical and the JSON-LD from the block below.
+- [x] **Merged (`9ff017b`) and live: this branch**: robots, sitemap and the two canonicals.
+- [x] **Live: home page head additions** (the impeccable session or Jon): the canonical and the JSON-LD from the block below.
 - [ ] **Home title.** Suggestion: `Toprise: Decision Matrix App for iPhone` (39 chars). The brand title "Toprise: Compare & Decide" is recorded as a brand commitment, so this is Jon's call. A middle option keeps both: `Toprise: Compare & Decide · Decision Matrix for iPhone` (54 chars, still under the ~60 that Google shows).
 - [ ] **Google Search Console**: verify the domain with a DNS TXT record (no tag in the HTML, no tracking, so the privacy page stays true), submit `https://toprise.app/sitemap.xml`, then check coverage a week later. Bing Webmaster Tools can import from Search Console.
 
@@ -113,6 +143,11 @@ Where to use them, given the house style of plain, short, true copy:
 - [ ] Re-check the `offers` price in the JSON-LD whenever pricing changes. It says 0 because release 1 is free.
 
 **P2: next pass**
+
+- [ ] **Dark-mode double download**: use `<picture>` sources instead of swapping `src` in `theme.js` (live check item 1).
+- [ ] **Lazy-load `device3d.js`** when the phones scroll into view (live check item 2).
+- [ ] **Run PageSpeed Insights** (mobile) and record LCP, INP and CLS here.
+- [ ] **Rename the `Try it` heading** and describe the demo next to the no-JS fallback.
 
 - [ ] OG tags on support and privacy (block below).
 - [ ] Support description that names the topics: "Help with Toprise: exporting to CSV, voice notes, permissions and where your data lives. Email support@toprise.app."
