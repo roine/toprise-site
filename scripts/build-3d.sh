@@ -12,7 +12,7 @@ V=$(shasum device3d.js | cut -c1-8)
 sed -i '' -E "s#/device3d\.js(\?v=[a-z0-9]+)?\"#/device3d.js?v=$V\"#" index.html
 # The stylesheet gets the same treatment on every page.
 C=$(shasum style.css | cut -c1-8)
-for f in index.html support/index.html privacy/index.html 404.html; do
+for f in index.html support/index.html privacy/index.html 404.html rental-inspection-checklist/index.html; do
   sed -i '' -E "s#/style\.css(\?v=[a-z0-9]+)?\"#/style.css?v=$C\"#" "$f"
 done
 echo "device3d.js built, v=$V; style.css v=$C"

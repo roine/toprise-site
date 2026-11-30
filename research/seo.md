@@ -2,7 +2,46 @@
 
 Audit, 29 Nov 2026. It covers the committed site (`index.html`, `support/`, `privacy/`), the home page being rebuilt on `claude/impeccable-init-609673` (uncommitted when I read it), and the live domain checked with `curl` and `dig`.
 
-## What's done on this branch (`claude/silly-kowalevski-4083cf`)
+## Current plan (agreed with Jon, 30 Nov 2026)
+
+This is the live to-do list for findability. The sections after it are the audit history it came from. Tick items off here as they ship.
+
+**Done**
+
+- [x] `robots.txt`, `sitemap.xml`, canonicals on every page, JSON-LD (`WebSite` + `MobileApplication`) and Open Graph on the home page: live since `9ff017b`.
+- [x] The `www` and `github.io` hosts redirect to `https://toprise.app/`.
+- [x] Home title "Toprise: Compare & Decide · Decision Matrix" (`e25b99c`). Rule: no "for iPhone" suffix anywhere, because the app is meant for other devices too.
+- [x] App Store listing (saved in App Store Connect by the App Store session, not yet submitted): name "Toprise: Decision Matrix"; subtitle "Score flats, cars & vendors" (AU/UK) and "Rate homes, cars & vendors" (US); keyword fields per locale; screenshot order scoring, Compare, voice note, dealbreaker, Decisions.
+
+**Do first**
+
+1. [ ] **Google Search Console** (Jon: needs his Google account and DNS). Add a *Domain* property for `toprise.app`, verify it with the TXT record at the registrar (Namecheap: the nameservers are `registrar-servers.com`), submit `https://toprise.app/sitemap.xml`, and request indexing for `/`. Then import the property into Bing Webmaster Tools. Use DNS verification, not an HTML tag or file, so the site keeps no third-party code.
+2. [ ] **First content page: `/rental-inspection-checklist/`** (drafted 30 Nov on `claude/silly-kowalevski-4083cf`, awaiting Jon's review; linked from the home page copy and every footer, and in the sitemap). A genuinely useful checklist for renters at an open for inspection, with suggested weights and a worked example using real screenshots, ending in "or score it on your phone". Rival apps already compete for "decision matrix"; nobody owns the on-the-spot checklist searches.
+
+**Next pass**
+
+3. [ ] **More checklist pages, one at a time**, after Search Console has 4–6 weeks of data on the first: house inspection, used car inspection, wedding venue, vendor evaluation scorecard, interview scorecard, and a "weighted decision matrix" explainer.
+4. [ ] **Speed.** Run PageSpeed Insights (mobile) and record LCP, INP and CLS here. Lazy-load `device3d.js` (149 KB compressed) when the phones scroll into view. Use `<picture>` sources for the dark-mode screenshots instead of swapping `src` in `theme.js`.
+5. [ ] **"Try it" heading:** rename it to something like "Try it: score a film night", and describe the demo in one line next to the no-JS fallback.
+6. [ ] **Support description:** name the topics: "Help with Toprise: exporting to CSV, voice notes, permissions and where your data lives. Email support@toprise.app."
+7. [ ] **Open Graph tags on support and privacy** (block at the end of this file).
+
+**At launch** (once the App Store URL is public)
+
+8. [ ] Smart App Banner: `<meta name="apple-itunes-app" content="app-id=6840506808">` on every page.
+9. [ ] App Store badge in the first screen and again at the end of the home page.
+10. [ ] App Store URL in the JSON-LD as `downloadUrl` and `sameAs`. Re-check the `offers` price whenever pricing changes.
+11. [ ] Launch links: Product Hunt, indie app roundups, AppAdvice, AU tech press (Lifehacker AU, Gizmodo AU) on the privacy story, and sharing the checklists (not ads) where renters gather (r/AusRenting, r/melbourne).
+
+**Later**
+
+12. [ ] `aggregateRating` in the JSON-LD once real App Store ratings exist and the page shows them.
+13. [ ] A 512 px or larger icon as the JSON-LD `image` (optional).
+14. [ ] `lastmod` in the sitemap once pages change on a schedule.
+
+Measurement stays private: Search Console for search queries, and App Store Connect for store-page views by referring website. No analytics on the site.
+
+## First SEO pass (29 Nov 2026)
 
 - `robots.txt`: allows everything and points to the sitemap.
 - `sitemap.xml`: lists `/`, `/support/` and `/privacy/` with their canonical trailing-slash URLs. There's no `lastmod`, because the dates would only be guesses; add real dates later if a page starts changing often. The 404 page is left out.
@@ -122,41 +161,6 @@ Where to use them, given the house style of plain, short, true copy:
 2. **The professional fact line**, which already says "weighted decision matrix" and "vendor evaluation, interview scorecards, site visits, property inspections". Keep that line in the rebuild, word for word if possible. Right now it's the only place the professional keywords appear.
 3. **Body text under the feature `h2`s**: use "flats", "inspection", "checklist" and "scorecard" in the sentences, rather than forcing them into the headings.
 4. **Later, one page per use**, such as `/rental-inspection-checklist/` or `/vendor-evaluation-scorecard/`. Each would explain how to score that choice and give a starter list. That's where real search traffic for a small app comes from, but it's new content, so it's a decision for Jon, not a quick fix.
-
-## Prioritised plan
-
-**P0: blocking**
-
-- [x] **Fixed by 30 Nov: `www.toprise.app`** (owner: Jon or the App Store session). It returns GitHub's 404. Options: (a) in Settings → Pages, GitHub redirects www to the apex automatically when the apex is the custom domain and the `www` CNAME record points to `<user>.github.io`, so check that DNS and re-save the custom domain to make Pages re-check it; or (b) delete the `www` DNS record so it doesn't resolve at all. (a) is better.
-
-**P1: before launch**
-
-- [x] **Merged (`9ff017b`) and live: this branch**: robots, sitemap and the two canonicals.
-- [x] **Live: home page head additions** (the impeccable session or Jon): the canonical and the JSON-LD from the block below.
-- [x] **Done 30 Nov: Home title, now `Toprise: Compare & Decide · Decision Matrix`.** Jon dropped the "for iPhone" suffix the same day: no "for iPhone" anywhere, because the app is meant for other devices too. Original note: Suggestion: `Toprise: Decision Matrix App for iPhone` (39 chars). The brand title "Toprise: Compare & Decide" is recorded as a brand commitment, so this is Jon's call. A middle option keeps both: `Toprise: Compare & Decide · Decision Matrix for iPhone` (54 chars, still under the ~60 that Google shows).
-- [ ] **Google Search Console**: verify the domain with a DNS TXT record (no tag in the HTML, no tracking, so the privacy page stays true), submit `https://toprise.app/sitemap.xml`, then check coverage a week later. Bing Webmaster Tools can import from Search Console.
-
-**At launch** (when the App Store URL is public)
-
-- [ ] Add `<meta name="apple-itunes-app" content="app-id=6840506808">` (the Smart App Banner in Safari).
-- [ ] Add the App Store URL to the JSON-LD as `downloadUrl` and in `sameAs`, then link the badge to it.
-- [ ] Re-check the `offers` price in the JSON-LD whenever pricing changes. It says 0 because release 1 is free.
-
-**P2: next pass**
-
-- [ ] **Dark-mode double download**: use `<picture>` sources instead of swapping `src` in `theme.js` (live check item 1).
-- [ ] **Lazy-load `device3d.js`** when the phones scroll into view (live check item 2).
-- [ ] **Run PageSpeed Insights** (mobile) and record LCP, INP and CLS here.
-- [ ] **Rename the `Try it` heading** and describe the demo next to the no-JS fallback.
-
-- [ ] OG tags on support and privacy (block below).
-- [ ] Support description that names the topics: "Help with Toprise: exporting to CSV, voice notes, permissions and where your data lives. Email support@toprise.app."
-- [ ] Use-case pages (see Keywords 4), if Jon wants to invest in content.
-
-**P3: polish**
-
-- [ ] `lastmod` dates in the sitemap once pages change on a schedule.
-- [ ] `aggregateRating` in the JSON-LD, once there are real App Store ratings shown on the page.
 
 ## Paste-ready: home page `<head>` additions
 

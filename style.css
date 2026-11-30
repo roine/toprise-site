@@ -601,3 +601,18 @@ footer a {
   .tile-score.pop, .tile.sheen::after { animation: none; }
   .tick-row.invite .socket { animation: none; border-color: var(--accent); }
 }
+
+/* Guides (checklist pages) */
+
+.guide main.wrap { padding-bottom: 4rem; }
+.guide .phone { max-width: 17rem; margin: 2rem auto; }
+.guide .weights { list-style: none; padding: 0; }
+.guide .weights li { margin: 0; padding: 0.45rem 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.note {
+  margin: 2rem 0;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.guide .availability { margin-top: 0.75rem; }
