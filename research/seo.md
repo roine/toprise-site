@@ -133,7 +133,7 @@ Where to use them, given the house style of plain, short, true copy:
 
 - [x] **Merged (`9ff017b`) and live: this branch**: robots, sitemap and the two canonicals.
 - [x] **Live: home page head additions** (the impeccable session or Jon): the canonical and the JSON-LD from the block below.
-- [x] **Done 30 Nov (Jon chose the middle option): Home title.** Suggestion: `Toprise: Decision Matrix App for iPhone` (39 chars). The brand title "Toprise: Compare & Decide" is recorded as a brand commitment, so this is Jon's call. A middle option keeps both: `Toprise: Compare & Decide · Decision Matrix for iPhone` (54 chars, still under the ~60 that Google shows).
+- [x] **Done 30 Nov: Home title, now `Toprise: Compare & Decide · Decision Matrix`.** Jon dropped the "for iPhone" suffix the same day: no "for iPhone" anywhere, because the app is meant for other devices too. Original note: Suggestion: `Toprise: Decision Matrix App for iPhone` (39 chars). The brand title "Toprise: Compare & Decide" is recorded as a brand commitment, so this is Jon's call. A middle option keeps both: `Toprise: Compare & Decide · Decision Matrix for iPhone` (54 chars, still under the ~60 that Google shows).
 - [ ] **Google Search Console**: verify the domain with a DNS TXT record (no tag in the HTML, no tracking, so the privacy page stays true), submit `https://toprise.app/sitemap.xml`, then check coverage a week later. Bing Webmaster Tools can import from Search Console.
 
 **At launch** (when the App Store URL is public)

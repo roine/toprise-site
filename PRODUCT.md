@@ -52,13 +52,13 @@ What the developer wants the site to lead with:
 - Pricing: release 1 is free, with no in-app purchases, tip jar or paid tier, and nothing capped. A later paid tier in the same app is planned but undecided. Site copy may say "free" and "nothing capped" for now, but must not promise "free forever" and must not invent limits or prices.
 - Devices: iPhone only, with no iPad or Mac build. The app has layouts for the iPhone Duo (foldable).
 - The site has no cookies, analytics or tracking. Future site work must keep it that way, because the privacy policy states it.
-- Status: pre-launch, "Coming soon to the App Store for iPhone". Build 1.0.0 (1) is on TestFlight and has not been submitted for review. App Store Connect app ID 6840506808, bundle ID app.toprise. There is no launch date and no public store URL yet. The App Store badge and link go in once the app is live (marked by a comment in `index.html`).
+- Status: pre-launch, "Coming soon to the App Store" (Jon removed "for iPhone" on 30 Nov 2026; the app is meant for other devices too). Build 1.0.0 (1) is on TestFlight and has not been submitted for review. App Store Connect app ID 6840506808, bundle ID app.toprise. There is no launch date and no public store URL yet. The App Store badge and link go in once the app is live (marked by a comment in `index.html`).
 - Hosting: GitHub Pages with the custom domain toprise.app. Links between pages are root-relative (`/privacy/`, `/support/`), so they break unless the site is served from the domain root.
 - Support channel: support@toprise.app.
 
 ## Brand Commitments
 
-- Name: **Toprise**. Tagline in use: "Pick the best option, on the spot". The home page title is "Toprise: Compare & Decide · Decision Matrix for iPhone" (changed 30 Nov 2026 so it holds a searchable term; Jon approved).
+- Name: **Toprise**. Tagline in use: "Pick the best option, on the spot". The home page title is "Toprise: Compare & Decide · Decision Matrix" (30 Nov 2026). Never add a "for iPhone" suffix anywhere: Jon expects the app on iPad and other devices.
 - Footer sign-off: "Made with ❤️ in Melbourne". Who makes the app, and how it is funded, is not recorded: don't publish personal details or "independent developer" claims without Jon's OK.
   It replaced the owner's name on purpose, so don't put a personal name back on the site.
 - Assets: `icon.png` (app icon), `favicon.png`, `apple-touch-icon.png`.
