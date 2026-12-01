@@ -227,23 +227,24 @@ footer a {
   max-width: 32rem;
   margin-bottom: 1.75rem;
 }
-.availability {
+.get-app { margin: 0; }
+.store-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  font-weight: 600;
-  font-size: 1rem;
-}
-.availability::before {
-  content: "";
-  flex: none;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
   background: var(--crown);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--crown) 30%, transparent);
+  color: var(--on-crown);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+.store-link:hover { transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in srgb, var(--crown) 35%, transparent); }
+.store-link:active { transform: translateY(0); }
+.store-link:focus-visible { outline: 2px solid var(--crown); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .store-link { transition: none; } .store-link:hover { transform: none; } }
 
 /* Playable example */
 
@@ -567,7 +568,7 @@ footer a {
 .closing img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 1rem; }
 .closing h2 { font-size: 1.7rem; margin: 0 0 0.75rem; }
 .closing p { color: var(--muted); }
-.closing .availability { margin-top: 1rem; color: var(--ink); }
+.closing .get-app { margin-top: 1.5rem; }
 
 @media (max-width: 52rem) {
   /* The iPhone Duo section is for larger screens only. */

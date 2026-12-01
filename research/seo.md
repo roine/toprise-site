@@ -138,8 +138,8 @@ Where to use them, given the house style of plain, short, true copy:
 
 **At launch** (when the App Store URL is public)
 
-- [ ] Add `<meta name="apple-itunes-app" content="app-id=6840506808">` (the Smart App Banner in Safari).
-- [ ] Add the App Store URL to the JSON-LD as `downloadUrl` and in `sameAs`, then link the badge to it.
+- [x] Add `<meta name="apple-itunes-app" content="app-id=6840506808">` (the Smart App Banner in Safari). Done 2 Dec 2026.
+- [x] Add the App Store URL to the JSON-LD as `downloadUrl` and in `sameAs`, then link the badge to it. Done 2 Dec 2026, with `installUrl` too.
 - [ ] Re-check the `offers` price in the JSON-LD whenever pricing changes. It says 0 because release 1 is free.
 
 **P2: next pass**
@@ -198,7 +198,7 @@ The rebuilt home page already has the OG and Twitter tags and `theme-color`, so 
 Notes on the block:
 
 - **`applicationCategory`**: `ProductivityApplication` is a guess. Confirm it matches the App Store primary category (`BusinessApplication` if it's listed under Business).
-- **Left out on purpose**: `aggregateRating`, `review`, `datePublished`, `softwareVersion`, a minimum iOS version, `downloadUrl`/`installUrl` (TODO at launch, app ID 6840506808) and any author or publisher name. The owner's name was taken off the site on purpose, and the App Store seller name isn't public yet.
+- **Left out on purpose**: `aggregateRating`, `review`, `datePublished`, `softwareVersion`, a minimum iOS version, and any author or publisher name. The owner's name was taken off the site on purpose, and the App Store seller name isn't public yet.
 - **`priceCurrency`** is required next to `price`. Since the price is 0, the currency doesn't matter; AUD matches where it's made.
 - Keep `description` in step with the meta description if either changes.
 

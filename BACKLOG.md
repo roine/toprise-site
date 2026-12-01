@@ -29,7 +29,7 @@ Scores: accessibility 3, performance 4, theming 3, responsive 3, implementation 
 
 - [x] The developer wants the site to lead with **scoring on the spot by voice** (hold a row to record a note, transcribed on the phone) and the **live ranking** (places swap as you tick, the leader gets a gold card, options knocked out by a must are marked Out, and Compare explains why the leader leads). The home page mentions neither.
 - [x] Real screenshots exist (iOS 27 simulator: iPhone 17 Pro and iPhone Duo inner and outer screens), uploaded to App Store Connect by the App Store session. Bring them into the repo for the home page.
-- [ ] Add the App Store badge and link once the app is live (placeholder comment in `index.html`).
+- [x] Done 2 Dec 2026: App Store link in the first screen and at the end of the home page. It is a text button ("Download on the App Store"), not Apple's badge artwork.
 
 ## From competitor research (29 Nov 2026, see `research/app-sites.md`)
 
@@ -40,7 +40,9 @@ Scores: accessibility 3, performance 4, theming 3, responsive 3, implementation 
 - [x] **P2** Add a short maker's note (Melbourne, independent, no investors if that's true; confirm wording with Jon) as honest proof until real reviews exist.
 - [x] **P2** Add an `og:image` share card and `og:`/`twitter:` meta tags, so links shared in Messages and social apps show a preview.
 - [x] **P3** Let the brand green carry more of the page than the header bar alone.
-- [ ] **Launch** Put the App Store badge in the first screen and repeat it at the end; add the Smart App Banner `<meta name="apple-itunes-app" content="app-id=6840506808">`; add a press kit page.
+- [x] **Launch** (2 Dec 2026) Store link in the first screen and repeated at the end; Smart App Banner `<meta name="apple-itunes-app" content="app-id=6840506808">` added.
+- [ ] **Launch** Swap the text button for Apple's official "Download on the App Store" badge, if wanted. Get it from Apple's marketing tools; don't redraw it.
+- [ ] **Launch** Add a press kit page.
 - [ ] **Launch** Add awards, ratings and quotes only once they're real.
 
 ## Shipped 29 Nov 2026 (branch claude/impeccable-init-609673)
