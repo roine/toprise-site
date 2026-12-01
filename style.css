@@ -228,23 +228,19 @@ footer a {
   margin-bottom: 1.75rem;
 }
 .get-app { margin: 0; }
-.store-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem;
-  padding: 0.7rem 1.4rem;
-  border-radius: 999px;
-  background: var(--crown);
-  color: var(--on-crown);
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+/* Apple's own badge, used as supplied. Clear space round it is a quarter of its height. */
+.store-badge {
+  display: inline-block;
+  padding: 0.75rem;
+  margin: -0.75rem;
+  border-radius: 0.9rem;
+  transition: transform 0.15s ease;
 }
-.store-link:hover { transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in srgb, var(--crown) 35%, transparent); }
-.store-link:active { transform: translateY(0); }
-.store-link:focus-visible { outline: 2px solid var(--crown); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .store-link { transition: none; } .store-link:hover { transform: none; } }
+.store-badge img { display: block; width: auto; height: 3rem; margin: 0; border-radius: 0; }
+.store-badge:hover { transform: translateY(-1px); }
+.store-badge:active { transform: translateY(0); }
+.hero .store-badge:focus-visible { outline: 2px solid var(--crown); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } .store-badge:hover { transform: none; } }
 
 /* Playable example */
 
@@ -565,7 +561,7 @@ footer a {
 /* Closing */
 
 .closing { text-align: center; padding: 4.5rem 0 4rem; }
-.closing img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 1rem; }
+.closing > .wrap > img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 1rem; }
 .closing h2 { font-size: 1.7rem; margin: 0 0 0.75rem; }
 .closing p { color: var(--muted); }
 .closing .get-app { margin-top: 1.5rem; }
