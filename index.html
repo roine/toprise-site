@@ -57,7 +57,20 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="0ca0a5d1-dd88-4d46-a5ea-1b077ea2be54" data-domains="toprise.app"></script>
   <script src="/demo.js" defer></script>
   <script src="/store.js" defer></script>
-  <script src="/device3d.js?v=846f17d4" type="module"></script>
+  <script>
+    // The 3D phones (device3d.js, about 600 KB) only load when one of them is close to the screen.
+    // Until then, and without WebGL, the screenshots show.
+    document.addEventListener('DOMContentLoaded', function () {
+      var phones = document.querySelectorAll('.feature .phone, #duo .duo-stage');
+      if (!phones.length) return;
+      var load = function () { import("/device3d.js?v=846f17d4"); };
+      if (!('IntersectionObserver' in window)) return load();
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+      }, { rootMargin: '600px 0px' });
+      phones.forEach(function (p) { io.observe(p); });
+    });
+  </script>
 </head>
 <body class="home">
   <header>
@@ -114,7 +127,7 @@
 
     <section class="feature">
       <div class="wrap-wide feature-grid">
-        <figure class="phone"><img src="/img/scoring.webp" data-dark="/img/scoring-dark.webp" width="320" height="696" alt="Toprise scoring the rental flat Park Road: 23 points, 7 of 7 ticked, leads by 8. Natural light is a Strong yes, Damp is a No."></figure>
+        <figure class="phone"><img loading="lazy" src="/img/scoring.webp" data-dark="/img/scoring-dark.webp" width="320" height="696" alt="Toprise scoring the rental flat Park Road: 23 points, 7 of 7 ticked, leads by 8. Natural light is a Strong yes, Damp is a No."></figure>
         <div class="feature-copy">
           <h2>The best one rises as you tick</h2>
           <p>Score each flat, car or candidate while you're standing in front of it. Tap once for Yes, twice for Strong yes (double points), again for No. The card tells you where it stands: "Leads by 8", or how far behind it is.</p>
@@ -124,7 +137,7 @@
 
     <section class="feature">
       <div class="wrap-wide feature-grid flip">
-        <figure class="phone"><img src="/img/voice.webp" data-dark="/img/voice-dark.webp" width="320" height="696" alt="Notes on Natural light at Park Road: a 6-second voice note transcribed as 'Big north-facing windows in the living room, sun all afternoon. Bedroom faces the street, bit noisy.', and a typed note: 'Ask whether the bedroom blinds are blackout.'"></figure>
+        <figure class="phone"><img loading="lazy" src="/img/voice.webp" data-dark="/img/voice-dark.webp" width="320" height="696" alt="Notes on Natural light at Park Road: a 6-second voice note transcribed as 'Big north-facing windows in the living room, sun all afternoon. Bedroom faces the street, bit noisy.', and a typed note: 'Ask whether the bedroom blinds are blackout.'"></figure>
         <div class="feature-copy">
           <h2>Talk while you look round</h2>
           <p>Your hands are full and the agent is waiting. Hold any item on your list and say what you see: "Big north-facing windows, sun all afternoon. Bedroom faces the street, bit noisy." Toprise turns it into text on your iPhone and keeps the recording too.</p>
@@ -139,7 +152,7 @@
 
     <section class="feature">
       <div class="wrap-wide feature-grid">
-        <figure class="phone"><img src="/img/out.webp" data-dark="/img/out-dark.webp" width="320" height="696" alt="The rental flat Hill View, out of the running: Damp is a Must avoid and was answered Yes, so its score of 18 is struck through."></figure>
+        <figure class="phone"><img loading="lazy" src="/img/out.webp" data-dark="/img/out-dark.webp" width="320" height="696" alt="The rental flat Hill View, out of the running: Damp is a Must avoid and was answered Yes, so its score of 18 is struck through."></figure>
         <div class="feature-copy">
           <h2>Deal-breakers rule an option out</h2>
           <p>Mark what you can't do without as <strong>Must have</strong>, and what you won't accept as <strong>Must avoid</strong>. One wrong answer and the option is out of the running, whatever else it scores: "Out: Damp".</p>
@@ -150,7 +163,7 @@
 
     <section class="feature">
       <div class="wrap-wide feature-grid turns-grid flip">
-        <figure class="phone turns" data-landscape="/img/compare-landscape.webp" data-landscape-dark="/img/compare-landscape-dark.webp"><img src="/img/compare.webp" data-dark="/img/compare-dark.webp" width="320" height="696" alt="Compare: four rental flats side by side with 1st, 2nd and 3rd places, a percentage match for each, and a note: Why Park Road leads Station Street by 8 points."></figure>
+        <figure class="phone turns" data-landscape="/img/compare-landscape.webp" data-landscape-dark="/img/compare-landscape-dark.webp"><img loading="lazy" src="/img/compare.webp" data-dark="/img/compare-dark.webp" width="320" height="696" alt="Compare: four rental flats side by side with 1st, 2nd and 3rd places, a percentage match for each, and a note: Why Park Road leads Station Street by 8 points."></figure>
         <div class="feature-copy">
           <h2>See why the leader leads</h2>
           <p>Compare puts every option side by side, best first, with a match score for each. Underneath, it says in plain words what separates the top two: "Park Road does better on Natural light (Strong yes), Second bedroom (Yes)…"</p>
@@ -181,7 +194,7 @@
 
     <section class="feature">
       <div class="wrap-wide feature-grid">
-        <figure class="phone"><img src="/img/decisions.webp" data-dark="/img/decisions-dark.webp" width="320" height="696" alt="The Decisions screen with decisions about a dog, a school, a laptop, a rental flat and a car."></figure>
+        <figure class="phone"><img loading="lazy" src="/img/decisions.webp" data-dark="/img/decisions-dark.webp" width="320" height="696" alt="The Decisions screen with decisions about a dog, a school, a laptop, a rental flat and a car."></figure>
         <div class="feature-copy">
           <h2>Keep your list, decide again</h2>
           <p>Write your list once and use it for every decision of that kind: each car you test-drive, each school you visit, each flat you inspect (here's a <a href="/rental-inspection-checklist/">rental inspection checklist</a> to start from).</p>

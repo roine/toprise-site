@@ -23,7 +23,7 @@ This is the live to-do list for findability. The sections after it are the audit
 **Next pass**
 
 3. [ ] **More checklist pages, one at a time**, after Search Console has 4–6 weeks of data on the first: house inspection, used car inspection, wedding venue, vendor evaluation scorecard, interview scorecard, and a "weighted decision matrix" explainer.
-4. [ ] **Speed.** Run PageSpeed Insights (mobile) and record LCP, INP and CLS here. Lazy-load `device3d.js` (149 KB compressed) when the phones scroll into view. Use `<picture>` sources for the dark-mode screenshots instead of swapping `src` in `theme.js`.
+4. [~] **Speed.** Done 2 Dec (not yet live): `device3d.js` loads with a dynamic `import()` only when a phone is within 600px of the screen, and the feature screenshots are `loading="lazy"`, so dark-mode visitors no longer download the light screenshots first (theme.js swaps `src` before they load). Still to do: run PageSpeed Insights (mobile) after publishing and record LCP, INP and CLS here.
 5. [ ] **"Try it" heading:** rename it to something like "Try it: score a film night", and describe the demo in one line next to the no-JS fallback.
 6. [ ] **Support description:** name the topics: "Help with Toprise: exporting to CSV, voice notes, permissions and where your data lives. Email support@toprise.app."
 7. [ ] **Open Graph tags on support and privacy** (block at the end of this file).
@@ -79,7 +79,7 @@ A web search for "Toprise decision matrix iPhone app toprise.app" returned nothi
 4. **P2: `Try it` is the weakest heading.** "Try it: score a film night" or similar would tell a reader and a crawler what the demo is. The no-JS fallback text ("Turn on JavaScript to play the example.") is what crawlers that don't run JS see, so a one-line description of the demo next to it would help.
 5. **P3: JSON-LD `image` is the 256 px icon.** That works, but a 512 px or larger square icon gives search and AI engines a sharper image. Optional.
 
-Still open from 29 Nov: **Search Console**, **OG tags on support and privacy**, and the **support description**.
+From 29 Nov: Search Console done 2 Dec; OG tags on support and privacy and the new support description done 2 Dec (not yet live).
 
 ## Findings (29 Nov 2026, before the rebuild went live)
 
