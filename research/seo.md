@@ -12,6 +12,7 @@ This is the live to-do list for findability. The sections after it are the audit
 - [x] The `www` and `github.io` hosts redirect to `https://toprise.app/`.
 - [x] Home title "Toprise: Compare & Decide · Decision Matrix" (`e25b99c`). Rule: no "for iPhone" suffix anywhere, because the app is meant for other devices too.
 - [x] Analytics: Umami Cloud, cookieless, live on main (`18cb328`), with events for App Store badge clicks and the "not yet available" note. Privacy copy updated to match.
+- [x] Launch (2 Dec 2026): App Store badges link to the store, Smart App Banner meta (`apple-itunes-app`), and `downloadUrl`/`installUrl`/`sameAs` in the JSON-LD. Re-check the `offers` price whenever pricing changes.
 - [x] App Store listing (saved in App Store Connect by the App Store session, not yet submitted): name "Toprise: Decision Matrix"; subtitle "Score flats, cars & vendors" (AU/UK) and "Rate homes, cars & vendors" (US); keyword fields per locale; screenshot order scoring, Compare, voice note, dealbreaker, Decisions.
 
 **Do first**
@@ -203,7 +204,7 @@ The rebuilt home page already has the OG and Twitter tags and `theme-color`, so 
 Notes on the block:
 
 - **`applicationCategory`**: `ProductivityApplication` is a guess. Confirm it matches the App Store primary category (`BusinessApplication` if it's listed under Business).
-- **Left out on purpose**: `aggregateRating`, `review`, `datePublished`, `softwareVersion`, a minimum iOS version, `downloadUrl`/`installUrl` (TODO at launch, app ID 6840506808) and any author or publisher name. The owner's name was taken off the site on purpose, and the App Store seller name isn't public yet.
+- **Left out on purpose**: `aggregateRating`, `review`, `datePublished`, `softwareVersion`, a minimum iOS version, and any author or publisher name. The owner's name was taken off the site on purpose, and the App Store seller name isn't public yet.
 - **`priceCurrency`** is required next to `price`. Since the price is 0, the currency doesn't matter; AUD matches where it's made.
 - Keep `description` in step with the meta description if either changes.
 

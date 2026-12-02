@@ -227,23 +227,25 @@ footer a {
   max-width: 32rem;
   margin-bottom: 1.75rem;
 }
-.availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  font-weight: 600;
-  font-size: 1rem;
+.get-app { margin: 0; }
+/* Apple's own badge, used as supplied. Clear space round it is a quarter of its height. */
+.store-badge {
+  display: inline-block;
+  padding: 0.75rem;
+  margin: -0.75rem;
+  border-radius: 0.9rem;
+  transition: transform 0.15s ease;
 }
-.availability::before {
-  content: "";
-  flex: none;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--crown);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--crown) 30%, transparent);
-}
+.store-badge img { display: block; width: auto; height: 3rem; margin: 0; border-radius: 0; }
+.store-badge:hover { transform: translateY(-1px); }
+.store-badge:active { transform: translateY(0); }
+.hero .store-badge:focus-visible { outline: 2px solid var(--crown); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } .store-badge:hover { transform: none; } }
+.not-in-store { margin: 0; max-width: 26rem; font-size: 1rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.not-in-store strong { display: block; font-size: 1.1rem; color: var(--ink); }
+.hero .not-in-store { color: var(--on-canopy-soft); }
+.hero .not-in-store strong { color: var(--on-canopy); }
+.closing .not-in-store { margin: 1.5rem auto 0; }
 
 /* Playable example */
 
@@ -564,10 +566,10 @@ footer a {
 /* Closing */
 
 .closing { text-align: center; padding: 4.5rem 0 4rem; }
-.closing img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 1rem; }
+.closing > .wrap > img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 1rem; }
 .closing h2 { font-size: 1.7rem; margin: 0 0 0.75rem; }
 .closing p { color: var(--muted); }
-.closing .availability { margin-top: 1rem; color: var(--ink); }
+.closing .get-app { margin-top: 1.5rem; }
 
 @media (max-width: 52rem) {
   /* The iPhone Duo section is for larger screens only. */
@@ -700,3 +702,5 @@ footer a {
 @media (prefers-reduced-motion: reduce) {
   .checklist input[type="checkbox"], .checklist input[type="checkbox"]::after { transition: none; }
 }
+.guide .get-app { margin: 1.25rem 0 0; }
+.guide .not-in-store { margin: 1.25rem 0 0; }
