@@ -19,15 +19,22 @@
   document.addEventListener('DOMContentLoaded', function () {
     var c = country();
     if (!c) return;
+    var shown = false;
     document.querySelectorAll('.get-app').forEach(function (p) {
       var link = p.querySelector('.store-badge');
       var note = p.nextElementSibling;
       if (c === 'elsewhere') {
         p.hidden = true;
         if (note && note.classList.contains('not-in-store')) note.hidden = false;
+        shown = true;
       } else if (link) {
         link.href = 'https://apps.apple.com/' + c + '/app/' + APP;
       }
     });
+    // Count how often the note appears, in Umami (no cookies). The time zone itself is not sent.
+    if (shown) {
+      var track = function () { if (window.umami) window.umami.track('Not available note shown'); };
+      if (window.umami) track(); else window.addEventListener('load', track);
+    }
   });
 })();
