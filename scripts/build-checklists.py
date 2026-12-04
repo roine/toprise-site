@@ -425,7 +425,6 @@ def page(code):
   </header>
 
   <main class="wrap">
-    <nav class="regions" aria-label="Checklist for another country">{regions}</nav>
     <h1>{c['h1']}</h1>
     <p class="lead">{c['lead']}</p>
 
