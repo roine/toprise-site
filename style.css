@@ -704,3 +704,33 @@ footer a {
 }
 .guide .get-app { margin: 1.25rem 0 0; }
 .guide .not-in-store { margin: 1.25rem 0 0; }
+
+/* Country versions of a guide: links to the others, and an offer of the visitor's own */
+
+.regions { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: -1rem 0 1rem; font-size: 0.9rem; color: var(--muted); }
+.regions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+.regions a[aria-current="page"] { color: var(--ink); font-weight: 700; text-decoration: none; }
+.region-offer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -1rem 0 1rem;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-radius: 0.75rem;
+}
+.region-offer span { flex: 1; }
+.region-offer a { font-weight: 700; color: var(--accent); }
+.region-offer + .regions { margin-top: 0; }
+.region-offer-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
