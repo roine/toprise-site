@@ -1,4 +1,4 @@
-// Toprise is on the App Store in Australia, the UK and the US only (STORES below).
+// Toprise is on the App Store in Australia, Canada, the UK and the US only (STORES below).
 // Guess the visitor's country from the device's time zone, read here in the browser and never sent anywhere.
 // That way the badge opens the right store even behind a VPN, and elsewhere we say it isn't available yet.
 // If the time zone tells us nothing (UTC, or a browser that hides it), keep the plain link and let Apple decide.
@@ -6,7 +6,7 @@
 // It never redirects: the visitor chooses, and can dismiss the offer for good.
 (function () {
   var APP = 'toprise-decision-matrix/id6840506808';
-  var STORES = ['au', 'gb', 'us'];
+  var STORES = ['au', 'ca', 'gb', 'us'];
   var NAMES = { au: 'Australia', gb: 'the UK', us: 'the US', ca: 'Canada' };
   var LANGS = { au: 'en-AU', gb: 'en-GB', us: 'en-US', ca: 'en-CA' };
   var US = /^(US\/|Pacific\/Honolulu$|America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Menominee|Indianapolis|Fort_Wayne|Louisville|Indiana\/|Kentucky\/|North_Dakota\/))/;

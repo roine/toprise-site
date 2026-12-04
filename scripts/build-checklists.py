@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://toprise.app"
 CSS = "/style.css?v=4c1d7e20"
 BADGE_HREF = "https://apps.apple.com/app/id6840506808"
-STORE_NOTE = "Toprise is on the App Store in Australia, the UK and the US."
+STORE_NOTE = "Toprise is on the App Store in Australia, Canada, the UK and the US."
 
 # Order of the country links on every page.
 ORDER = ["au", "gb", "us", "ca"]
