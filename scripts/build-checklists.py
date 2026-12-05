@@ -22,10 +22,58 @@ def item(name, title, body):
     return (name, title, body)
 
 
+def tick(section, name, points, why, must=False):
+    """One item of a page's Toprise list. must with negative points means must avoid; negative alone, a drawback."""
+    out = {"section": section, "name": name, "points": points, "why": why}
+    if must:
+        out["must"] = True
+    return out
+
+
+# The full list the app gets from a page's "Add to Toprise" button (format: tickd repo,
+# docs/superpowers/specs/2026-12-05-website-list-import-design.md). It is written for scoring
+# each place, so it differs from the visible checklist. The id is never reused.
+AU_APP_LIST = {
+    "v": 1,
+    "id": "rental-inspection-au",
+    "name": "Rental inspection",
+    "locale": "en-AU",
+    "items": [
+        tick("Deal-breakers", "Damp or mould", -8, "Hard to fix and bad for your health.", must=True),
+        tick("Deal-breakers", "Leaks or water stains", -6, "Water damage spreads, and repairs drag on."),
+        tick("Deal-breakers", "Signs of pests", -6, "Droppings or traps mean it's ongoing.", must=True),
+        tick("Deal-breakers", "Heating that works", 5, "Turn it on: you'll live with it all winter.", must=True),
+        tick("Deal-breakers", "Cooling that works", 4, "Summers are long; check it runs."),
+        tick("Light and air", "Good natural light", 5, "Bright rooms feel bigger and cost less to light."),
+        tick("Light and air", "Air flows through", 3, "Opposite windows keep it fresh."),
+        tick("Light and air", "Blinds or curtains in bedrooms", 2, "Saves buying your own."),
+        tick("Light and air", "Condensation on windows", -3, "A sign of damp to come."),
+        tick("Kitchen and bathroom", "Good water pressure and hot water", 4, "Run the shower for a minute."),
+        tick("Kitchen and bathroom", "Cooktop and oven work", 3, "Turn each burner on."),
+        tick("Kitchen and bathroom", "Enough bench and cupboard space", 3, "You'll cook here every day."),
+        tick("Kitchen and bathroom", "Laundry inside", 3, "No trips to a shared one."),
+        tick("Space and storage", "Bedrooms fit your furniture", 5, "Measure: will your bed fit with room to walk?", must=True),
+        tick("Space and storage", "Built-in wardrobes", 3, "Saves buying and moving wardrobes."),
+        tick("Space and storage", "Extra storage", 2, "Somewhere for the vacuum and suitcases."),
+        tick("Space and storage", "Outdoor space", 3, "A balcony or yard you'd use."),
+        tick("Noise and neighbourhood", "Street noise", -4, "Listen with the windows open."),
+        tick("Noise and neighbourhood", "Shared areas clean and kept up", 2, "Shows how the building is run."),
+        tick("Noise and neighbourhood", "Commute that works for you", 5, "Check it at the time you'd travel."),
+        tick("Phone, internet and power", "Good mobile reception", 3, "Check each room, not just the door."),
+        tick("Phone, internet and power", "Internet ready", 3, "Look up the address on the nbn website."),
+        tick("Phone, internet and power", "Enough power points", 2, "Count them where your desk and TV go."),
+        tick("Safety and security", "Locks on doors and windows", 4, "Ask for keys to every lock."),
+        tick("Safety and security", "Secure entry", 3, "An intercom or locked lobby."),
+        tick("Safety and security", "Working smoke alarms", 4, "A legal must in every state.", must=True),
+    ],
+}
+
+
 COUNTRIES = {
     "au": dict(
         path="/rental-inspection-checklist/",
         lang="en-AU",
+        app_list=AU_APP_LIST,
         label="Australia",
         title="Rental inspection checklist for Australian renters",
         h1="Rental inspection checklist",
