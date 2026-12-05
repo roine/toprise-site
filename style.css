@@ -734,3 +734,12 @@ footer a {
   font-size: 1.4rem;
   cursor: pointer;
 }
+
+/* "Add to Toprise" under a checklist (hidden until add.toprise.app is live). */
+.add-to-toprise { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.25rem 0 0; }
+.add-to-toprise[hidden] { display: none; }
+.add-to-toprise a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem;
+  border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none;
+}
+.add-to-toprise span { color: var(--muted, inherit); }

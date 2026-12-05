@@ -1,3 +1,20 @@
+// The "Add to Toprise" link: the page's full list (JSON in #toprise-list) packed after the #, which browsers
+// never send to a server. Packing matches the app's reader (tickd repo, src/webList.ts): base64url of the
+// UTF-8 JSON, no padding.
+function topriseLink(list) {
+  var bytes = new TextEncoder().encode(JSON.stringify(list));
+  var binary = '';
+  for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return 'https://add.toprise.app/#' + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+(function () {
+  var data = document.querySelector('#toprise-list');
+  var button = document.querySelector('[data-add-to-toprise]');
+  if (!data || !button) return;
+  try { button.href = topriseLink(JSON.parse(data.textContent)); } catch (e) {}
+})();
+
 // Tickable checklists: counts per section and overall, ticks saved in this browser only (localStorage), never sent anywhere.
 (function () {
   var form = document.querySelector('form.checklist');
