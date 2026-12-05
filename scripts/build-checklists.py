@@ -5,6 +5,7 @@ Each country gets its own URL, words and rules; layout, scripts and the Toprise 
 Run from the repo root: python3 scripts/build-checklists.py
 Edit the text here, not in the generated index.html files.
 """
+import json
 from html import escape
 from pathlib import Path
 
@@ -380,6 +381,81 @@ COUNTRIES = {
 }
 
 
+# Common questions, shown at the end of each page and repeated as FAQPage structured data.
+# Short, self-contained answers, so search engines and AI assistants can quote them as they are.
+def compare_answer(place, places, visit):
+    return (f"Give each thing you care about points for how much it matters, mark the deal-breakers, then score every {place} "
+            f"against the same list straight after each {visit}. Add up the points and rule out any {place} that fails a deal-breaker. "
+            f"This is a weighted decision matrix; Toprise does it on your iPhone, so the {places} rank themselves as you go.")
+
+FAQS = {
+    "au": [
+        ("What should I look for at a rental inspection?",
+         "Check the deal-breakers first: damp and mould, leaks, pests, and heating and cooling that work. Then look at natural light, "
+         "water pressure and hot water, storage, street noise, phone reception and the nbn connection. The checklist above has {n} items in {g} groups."),
+        ("How long does an open for inspection last?",
+         "Usually about 15 minutes, often with other people looking at the same time. Decide your two or three deal-breakers before you go, "
+         "so you check those first."),
+        ("What questions should I ask the agent at an inspection?",
+         "Ask how long the lease is and when you can move in, whether the advertised rent is the rent, how much the bond is and when you'll get "
+         "the condition report, whether pets are allowed, whether repairs are planned, and which bills will be in your name."),
+        ("What are the minimum standards for a rental in Victoria?",
+         "A Victorian rental must have an energy-efficient fixed heater in the main living area, deadlocks on external entry doors, latches on "
+         "windows that open, curtains or blinds in bedrooms and living areas, and no mould or damp caused by the building. From 1 March 2027, "
+         "new leases also need efficient cooling in the main living area and ceiling insulation. Consumer Affairs Victoria has the full list."),
+        ("How do I compare rentals after inspecting them?", None),
+    ],
+    "gb": [
+        ("What should I check when viewing a flat?",
+         "Check the deal-breakers first: damp and mould, leaks, pests, and the heating and boiler. Then look at natural light, the energy "
+         "rating (EPC), windows and condensation, water pressure, broadband speed and the council tax band. The checklist above has {n} items in {g} groups."),
+        ("What questions should I ask the letting agent at a viewing?",
+         "Ask when you can move in, whether the rent is fixed at the advertised price, how much the deposit is and which scheme will protect it, "
+         "whether pets are allowed, to see the gas safety certificate and the electrical report, and which bills and council tax band apply."),
+        ("What safety certificates must a landlord have in England?",
+         "A gas safety certificate renewed every year, an electrical safety report (EICR) at least every five years, and an energy rating (EPC) "
+         "of E or above. There must also be a smoke alarm on every storey and a carbon monoxide alarm in any room with a fixed fuel-burning appliance, such as a boiler."),
+        ("Can a landlord in England ask for more than the advertised rent?",
+         "No. Under the Renters' Rights Act, landlords and letting agents can't accept offers above the advertised rent, and can ask for no more "
+         "than one month's rent in advance. Scotland, Wales and Northern Ireland have their own rules."),
+        ("How do I compare flats after viewing them?", None),
+    ],
+    "us": [
+        ("What should I look for when touring an apartment?",
+         "Check the deal-breakers first: mold and moisture, leaks, pests such as roaches and bedbugs, and how the apartment is heated and cooled. "
+         "Then look at natural light, water pressure, laundry, closets, noise, parking, cell reception and which internet providers serve the address. "
+         "The checklist above has {n} items in {g} groups."),
+        ("What questions should I ask the landlord or leasing office?",
+         "Ask how long the lease is and when the apartment is available, what the application fee, security deposit and first month's rent come to, "
+         "whether renter's insurance is required, whether pets are allowed and at what cost, how repairs are reported, and which utilities are included."),
+        ("What move-in costs should I expect for an apartment?",
+         "Usually an application fee, a security deposit and the first month's rent, and sometimes a pet deposit or pet rent and renter's insurance. "
+         "Limits on security deposits vary by state."),
+        ("What must a landlord disclose before I sign a lease?",
+         "If the building was built before 1978, federal law requires a lead-based paint disclosure and the EPA's lead pamphlet before you sign. "
+         "Other required disclosures vary by state and city."),
+        ("How do I compare apartments after touring them?", None),
+    ],
+    "ca": [
+        ("What should I look for when viewing an apartment in Canada?",
+         "Check the deal-breakers first: mould and moisture, leaks, pests, the heating, and whether a basement suite is a legal unit. Then look at "
+         "drafty windows, laundry, closets for winter coats, noise, parking and snow clearing, cell reception and internet. "
+         "The checklist above has {n} items in {g} groups."),
+        ("What should I ask the landlord before renting?",
+         "Ask whether heat, hydro and water are included in the rent, how long the lease is and when the apartment is available, what deposit "
+         "is needed, whether tenant insurance is required, whether pets are allowed, and how repairs are reported."),
+        ("How much deposit can a landlord ask for in Canada?",
+         "It depends on the province. In Ontario, a landlord can ask for a rent deposit of no more than one month's rent, used for your last month, "
+         "and no damage deposit. In British Columbia, a security deposit is capped at half a month's rent, plus up to half a month for a pet. "
+         "In Quebec, a landlord generally can't ask for a deposit."),
+        ("How warm must a landlord keep a rental in Ontario?",
+         "Where the landlord supplies heat, Ontario's provincial standard is at least 20 °C from 1 September to 15 June. Some cities set a "
+         "higher minimum or a longer period, so check your city's bylaw."),
+        ("How do I compare apartments after viewing them?", None),
+    ],
+}
+
+
 def checklist(c):
     out = []
     total = 0
@@ -395,10 +471,25 @@ def checklist(c):
     return "\n".join(out), total
 
 
+def faq(code, total):
+    c = COUNTRIES[code]
+    fill = lambda a: a.replace("{n}", str(total)).replace("{g}", str(len(c["sections"])))
+    pairs = [(q, fill(a) if a else compare_answer(c["place"], c["places"], c["visit"])) for q, a in FAQS[code]]
+    html = "\n".join(f"    <h3>{escape(q, quote=False)}</h3>\n    <p>{escape(a, quote=False)}</p>" for q, a in pairs)
+    data = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": c["lang"],
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs],
+    }, ensure_ascii=False, indent=2)
+    return html, "\n".join("  " + line for line in data.splitlines())
+
+
 def page(code):
     c = COUNTRIES[code]
     url = SITE + c["path"]
     sections, total = checklist(c)
+    faq_html, faq_data = faq(code, total)
     alternates = "\n".join(
         f'  <link rel="alternate" hreflang="{COUNTRIES[k]["lang"]}" href="{SITE}{COUNTRIES[k]["path"]}">' for k in ORDER
     ) + f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{COUNTRIES["au"]["path"]}">'
@@ -430,12 +521,15 @@ def page(code):
     "description": "{d}",
     "inLanguage": "{c['lang']}",
     "datePublished": "{'2026-11-30' if code == 'au' else '2026-12-04'}",
-    "dateModified": "2026-12-04",
+    "dateModified": "2026-12-05",
     "image": "https://toprise.app/og.png",
     "mainEntityOfPage": "{url}",
     "isPartOf": {{ "@id": "https://toprise.app/#website" }},
     "about": {{ "@id": "https://toprise.app/#app" }}
   }}
+  </script>
+  <script type="application/ld+json">
+{faq_data}
   </script>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -526,6 +620,10 @@ def page(code):
     <figure class="phone"><img src="/img/compare.webp" data-dark="/img/compare-dark.webp" width="320" height="696" loading="lazy" alt="Compare: Park Road 1st with 23 points, Station Street 2nd with 15, Elm Court 3rd with 13, and Hill View out. Underneath: Why Park Road leads Station Street by 8 points."></figure>
 
     <p>That's the whole idea of Toprise: your list, {c['ticked_on_spot']}, with the best place rising to the top.</p>
+
+    <h2 id="questions">Common questions</h2>
+{faq_html}
+
 {badge('checklist-end')}
   </main>
 
