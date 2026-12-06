@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://toprise.app"
-CSS = "/style.css?v=4c1d7e20"
+CSS = "/style.css?v=a83b8af1"
 BADGE_HREF = "https://apps.apple.com/app/id6840506808"
 STORE_NOTE = "Toprise is on the App Store in Australia, Canada, the UK and the US."
 
@@ -486,14 +486,14 @@ def faq(code, total):
 
 
 def add_to_toprise(c):
-    """The page's full list for the app, and the button that sends it (design 5 Dec 2026). Hidden until the
-    add.toprise.app site is live; the button's link is set by checklist.js."""
+    """The page's full list for the app, and the button that sends it (design 5 Dec 2026). The
+    button's link is set by checklist.js."""
     if "app_list" not in c:
         return ""
     data = json.dumps(c["app_list"], ensure_ascii=False).replace("</", "<\\/")
     return (
         f'    <script type="application/json" id="toprise-list">{data}</script>\n'
-        f'    <p class="add-to-toprise" hidden><a data-add-to-toprise href="https://add.toprise.app/" data-umami-event="Add to Toprise" data-umami-event-list="{c["app_list"]["id"]}">Add to Toprise</a> '
+        f'    <p class="add-to-toprise"><a data-add-to-toprise href="https://add.toprise.app/" data-umami-event="Add to Toprise" data-umami-event-list="{c["app_list"]["id"]}">Add to Toprise</a> '
         f'<span>Toprise adds points and must-haves, then ranks each place you see.</span></p>\n'
     )
 

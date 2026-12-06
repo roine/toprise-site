@@ -735,7 +735,7 @@ footer a {
   cursor: pointer;
 }
 
-/* "Add to Toprise" under a checklist (hidden until add.toprise.app is live). */
+/* "Add to Toprise" under a checklist. */
 .add-to-toprise { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.25rem 0 0; }
 .add-to-toprise[hidden] { display: none; }
 .add-to-toprise a {
